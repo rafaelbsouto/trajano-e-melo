@@ -1,101 +1,408 @@
-# Trajano & Melo – Gestão Jurídica
+# Trajano & Melo · Gestão Jurídica
 
-**Projeto Integrador I · Unifacisa · 2026**
-**Alunos:** Rafael Barbosa e Ildefonso Melo
-**Professor:** Daniel Abella
 
-> **Entrega 1:** protótipo das telas, descrição do sistema e vídeo explicativo.
+Sistema web de gestão interna para escritório ----- Projeto Integrador I do curso de Direito da Unifacisa.
 
-- 🖥️ **Protótipo navegável:** abra [`prototipo/index.html`](prototipo/index.html) (ou o link do GitHub Pages no topo do repositório)
-- 🎬 **Vídeo de apresentação narrado (2 min 20 s):** [`video-apresentacao.mp4`](video-apresentacao.mp4)
+
+
+| **Instituição** | Unifacisa |
+
+| **Disciplina** | Projeto Integrador I |
+
+| **Alunos** | Rafael Barbosa e Ildefonso Melo |
+
+| **Professor** | Leonardo |
+
+| **Ano** | 2026 |
+
+| **Sistema no ar** | https://rafaelbsouto.github.io/trajano-e-melo/ |
+
 
 ---
 
-## O problema
+
+## Sumário
+
+
+- [Sobre o projeto](#sobre-o-projeto)
+
+- [A solução](#a-solução)
+
+- [Fluxo do caso](#fluxo-do-caso)
+
+- [Perfis e permissões](#perfis-e-permissões)
+
+- [Acesso ao sistema](#acesso-ao-sistema)
+
+- [Funcionalidades](#funcionalidades)
+
+- [Requisitos funcionais](#requisitos-funcionais)
+
+- [Requisitos não funcionais](#requisitos-não-funcionais)
+
+- [Regras de negócio](#regras-de-negócio)
+
+- [Tecnologias](#tecnologias)
+
+- [Persistência de dados](#persistência-de-dados)
+
+- [Estrutura do repositório](#estrutura-do-repositório)
+
+- [Como executar](#como-executar)
+
+- [Dados de demonstração](#dados-de-demonstração)
+
+- [Backup e restauração](#backup-e-restauração)
+
+- [Limitações conhecidas](#limitações-conhecidas)
+
+- [Roadmap da Fase 2](#roadmap-da-fase-2)
+
+- [LGPD e proteção de dados](#lgpd-e-proteção-de-dados)
+
+- [Equipe](#equipe)
+
+
+---
+
+
+## Sobre o projeto
+
 
 A **Trajano & Melo Advocacia** é um escritório de Campina Grande (PB), fundado em 2018, que atua com **direito empresarial e tributário**, além de questões trabalhistas e previdenciárias das empresas clientes.
 
-Hoje o controle do escritório fica espalhado entre planilhas, pastas no computador e conversas de WhatsApp: quem é o cliente, se a procuração já foi assinada, quais documentos já chegaram, o que aconteceu no caso e, principalmente, **quando vence cada prazo**. Um prazo processual perdido significa prejuízo para o cliente e risco para o escritório.
+
+O controle do escritório estava espalhado entre planilhas, pastas no computador e conversas de WhatsApp. Informações básicas ficavam dispersas: quem é o cliente, se a procuração já foi assinada, quais documentos já chegaram, o que aconteceu no caso e, principalmente, **quando vence cada prazo**.
+
+
+O problema central não é a falta de informação, é a falta de um lugar único onde ela esteja organizada na ordem em que o trabalho acontece. Um prazo processual perdido significa prejuízo para o cliente e risco para o escritório.
+
 
 ## A solução
 
-Um sistema web de gestão interna que segue o **caminho real de cada caso no escritório**, do jeito que ele acontece na prática:
 
-```
-1. Cliente      →  2. Procuração  →  3. Documentos  →  4. Histórico   →  5. Protocolo
-   cadastrado       assinada          coletados         do caso           da peça
-```
+Um sistema web de gestão interna que segue o **caminho real de cada caso no escritório**, em vez de um cadastro genérico de clientes. Cada caso mostra em qual etapa está, e os prazos ficam sempre visíveis no painel.
 
-Cada caso mostra em qual dessas etapas está, e os prazos ficam sempre visíveis no painel.
 
-## Quem usa
+O sistema foi construído em torno de uma pergunta prática: onde este caso está agora? A resposta vem da etapa do fluxo, não de um campo de status livre.
 
-| Perfil | O que faz |
-|---|---|
-| **Administrador** | Cadastra usuários e acompanha todo o escritório |
-| **Advogado** | Atende clientes, conduz os casos, registra andamentos e protocolos |
-| **Cliente** *(fase futura)* | Consulta o andamento do próprio caso |
 
-## Funcionalidades (telas do protótipo)
+## Fluxo do caso
 
-| # | Tela | O que faz |
-|---|---|---|
-| 01 | **Login** | Acesso restrito à equipe com e-mail e senha |
-| 02 | **Painel** | Prazos da semana em destaque, indicadores e a etapa de cada caso |
-| 03 | **Clientes** | Lista de empresas e pessoas atendidas, com filtros |
+
+    1. Cliente      →  2. Procuração  →  3. Documentos  →  4. Histórico   →  5. Protocolo
+
+       cadastrado       assinada          coletados         do caso           da peça
+
+
+As cinco etapas são sequenciais e refletem a prática do escritório. O sistema controla o avanço e impede saltos indevidos, como abrir a etapa de procuração sem que ela tenha sido efetivamente assinada.
+
+
+## Perfis e permissões
+
+
+| Perfil | Permissões |
+
+| --- | --- |
+
+| **Administrador** | Acesso completo, incluindo o módulo de Usuários (criação, edição e desativação de contas) |
+
+| **Advogado** | Acesso a todos os módulos operacionais, sem acesso ao módulo de Usuários |
+
+| **Cliente** | Consulta ao andamento do próprio caso. Previsto para fase futura, não implementado |
+
+
+## Acesso ao sistema
+
+
+O sistema já vem com dados de demonstração carregados no primeiro acesso.
+
+
+| Perfil | E-mail | Senha |
+
+| --- | --- | --- |
+
+| Administrador | admin@trajanoemelo.adv.br | adv123 |
+
+| Advogado | adv@trajanoemelo.adv.br | adv123 |
+
+
+As mesmas credenciais aparecem na tela de login, em um bloco de acesso de demonstração, para facilitar a avaliação.
+
+
+## Funcionalidades
+
+
+| # | Módulo | O que faz |
+
+| --- | --- | --- |
+
+| 01 | **Login** | Autenticação por e-mail e senha, com hash SHA-256 e salt por usuário |
+
+| 02 | **Painel** | Indicadores do escritório, prazos da semana em destaque e a etapa de cada caso |
+
+| 03 | **Clientes** | Lista de pessoas físicas e jurídicas, com busca por nome ou documento e filtro por tipo |
+
 | 04 | **Cadastro de cliente** | Dados do cliente, representante legal e relato do primeiro atendimento |
-| 05 | **Procurações** | Modelo de procuração preenchido com os dados do cliente e controle de assinatura |
-| 06 | **Documentos** | Contratos, documentos pessoais e fiscais organizados por cliente e caso |
-| 07 | **Casos** | Todos os casos com a etapa atual de cada um |
-| 08 | **Histórico do caso** | Linha do tempo com reuniões, decisões e o próximo prazo |
-| 09 | **Protocolos** | Peças protocoladas (PJe, SEFAZ-PB) com número e data |
-| 10 | **Prazos e audiências** | Agenda ordenada pelo vencimento; menos de 2 dias aparece em vermelho |
 
-## Telas
+| 05 | **Procurações** | Geração automática a partir dos dados do cliente, visualização em formato de documento, impressão e controle de assinatura |
 
-| | |
-|---|---|
-| ![Login](docs/telas/01-index.png) | ![Painel](docs/telas/02-painel.png) |
-| ![Clientes](docs/telas/03-clientes.png) | ![Cadastro de cliente](docs/telas/04-cliente-novo.png) |
-| ![Procurações](docs/telas/05-procuracoes.png) | ![Documentos](docs/telas/06-documentos.png) |
-| ![Casos](docs/telas/07-casos.png) | ![Histórico do caso](docs/telas/08-caso.png) |
-| ![Protocolos](docs/telas/09-protocolos.png) | ![Prazos](docs/telas/10-prazos.png) |
+| 06 | **Documentos** | Upload real de arquivos, organizados por cliente e caso, com download e exclusão |
 
-## Requisitos
+| 07 | **Casos** | Todos os casos com a etapa atual, filtros por etapa e responsável, e controle de avanço |
 
-**Funcionais**
-- Autenticar usuários por e-mail e senha
-- Cadastrar, editar e listar clientes (pessoa física e jurídica)
-- Gerar procuração a partir dos dados do cliente e registrar a assinatura
-- Anexar documentos ao cliente e ao caso
-- Abrir casos e registrar andamentos no histórico
-- Registrar protocolos de peças com número e data
-- Cadastrar prazos e audiências e alertar o advogado responsável
+| 08 | **Histórico do caso** | Linha do tempo de reuniões, decisões, petições e andamentos, com registro de novo andamento |
 
-**Não funcionais**
-- Senhas guardadas com hash, nunca em texto puro
-- Acesso só para usuários autenticados
-- Interface responsiva (computador e celular)
-- Alerta de prazo exibido no painel no dia do vencimento
+| 09 | **Protocolos** | Peças protocoladas no PJe e na SEFAZ-PB, com número, data e vínculo ao caso |
+
+| 10 | **Prazos e audiências** | Agenda ordenada por vencimento, com alerta visual por proximidade e marcação de cumprimento |
+
+| 11 | **Usuários** | Criação, edição e desativação de contas, exclusivo do perfil Administrador |
+
+
+Recursos transversais: navegação por hash na URL, mensagens de confirmação, confirmação antes de excluir, estados vazios com orientação, interface responsiva, exportação e importação de backup em JSON e restauração dos dados de demonstração.
+
+
+## Requisitos funcionais
+
+
+| Código | Requisito |
+
+| --- | --- |
+
+| RF01 | Autenticar usuários por e-mail e senha |
+
+| RF02 | Cadastrar, editar e listar clientes pessoa física e jurídica |
+
+| RF03 | Gerar procuração a partir dos dados do cliente e registrar a assinatura |
+
+| RF04 | Anexar documentos ao cliente e ao caso |
+
+| RF05 | Abrir casos e registrar andamentos no histórico |
+
+| RF06 | Registrar protocolos de peças com número e data |
+
+| RF07 | Cadastrar prazos e audiências e alertar o advogado responsável |
+
+
+## Requisitos não funcionais
+
+
+| Código | Requisito |
+
+| --- | --- |
+
+| RNF01 | Senhas guardadas com hash, nunca em texto puro |
+
+| RNF02 | Acesso restrito a usuários autenticados |
+
+| RNF03 | Interface responsiva para computador e celular |
+
+| RNF04 | Alerta de prazo exibido no painel no dia do vencimento |
+
+
+## Regras de negócio
+
+
+- Um caso só avança para a etapa **Procuração assinada** se o cliente tiver uma procuração com status assinado. Caso contrário, o sistema bloqueia a ação e explica o motivo.
+
+- Prazos com menos de dois dias para o vencimento aparecem em vermelho. Prazos já vencidos aparecem em vermelho escuro, com etiqueta de vencido.
+
+- O registro de um protocolo sugere o avanço do caso para a etapa **Protocolo da peça**.
+
+- O perfil Advogado não acessa o módulo de Usuários.
+
+- Um usuário não pode excluir a própria conta, nem a última conta de administrador ativo.
+
 
 ## Tecnologias
 
+
 | Fase | Tecnologias |
-|---|---|
-| **Fase 1 – protótipo (esta entrega)** | HTML e CSS, telas navegáveis sem funcionamento |
-| **Fase 2 – sistema** | HTML, CSS e JavaScript no front-end · back-end com API · banco de dados MySQL |
 
-## Como abrir o protótipo
+| --- | --- |
 
-Baixe o repositório e abra `prototipo/index.html` no navegador. Clique em **Entrar** para navegar pelas telas.
+| **Fase 1, entrega atual** | HTML, CSS e JavaScript puro, em arquivo único autocontido, sem bibliotecas externas e sem etapa de build |
 
-## Próximos passos (Fase 2)
+| **Fase 2, evolução** | Front-end mantido em HTML, CSS e JavaScript, back-end com API e banco de dados MySQL |
 
-1. Modelar o banco de dados MySQL (clientes, procurações, documentos, casos, andamentos, protocolos, prazos, usuários e perfis)
-2. Implementar login com senha em hash e os cadastros (CRUD)
-3. Ligar as telas do protótipo ao back-end
-4. Lembretes de prazo por e-mail e WhatsApp
+
+A escolha de um arquivo único e sem dependências externas é deliberada: permite abrir o sistema por duplo clique, hospedar em qualquer serviço de arquivos estáticos e apresentar sem risco de falha de rede.
+
+
+## Persistência de dados
+
+
+Nesta fase, os dados são gravados no navegador do usuário por meio de localStorage. Isso significa que o sistema funciona por completo sem servidor, mas cada navegador mantém a sua própria base.
+
+
+Consequências práticas:
+
+
+- Os dados não são compartilhados entre dispositivos ou navegadores diferentes.
+
+- Limpar os dados do site no navegador apaga os registros.
+
+- O backup em JSON é o mecanismo de transporte de dados entre máquinas.
+
+
+A camada de back-end com API e MySQL está especificada como próxima etapa e **não está implementada** nesta versão.
+
+
+## Estrutura do repositório
+
+
+    trajano-e-melo/
+
+    ├── prototipo/
+
+    │   └── index.html          # sistema completo, autocontido
+
+    ├── docs/
+
+    │   ├── instrucoes.md       # instruções usadas na construção das telas
+
+    │   └── telas/              # capturas de tela
+
+    └── README.md
+
+
+## Como executar
+
+
+**Opção 1, abrir direto**
+
+
+Baixe o repositório e abra o arquivo prototipo/index.html no navegador. Funciona sem instalação.
+
+
+**Opção 2, servir localmente**
+
+
+    python -m http.server 8000
+
+
+Depois abra http://localhost:8000/prototipo/
+
+
+**Opção 3, servidor de desenvolvimento**
+
+
+    npx serve .
+
+
+A extensão Live Server do VS Code também atende.
+
+
+## Dados de demonstração
+
+
+O primeiro carregamento cria automaticamente:
+
+
+- **5 clientes**, sendo 4 pessoas jurídicas (Supermercado Bom Preço, Construtora Serra Azul, Transportes Cariri e Clínica Vida Saúde) e 1 pessoa física
+
+- **5 casos**, distribuídos entre as cinco etapas do fluxo
+
+- **5 prazos**, com datas calculadas a partir do dia do acesso, incluindo um vencendo em 1 dia e um já vencido
+
+- **2 protocolos**, um no PJe e um na SEFAZ-PB
+
+- **2 procurações**, uma assinada e uma pendente
+
+- **Andamentos** de exemplo no caso TM-2026-001
+
+
+As datas são relativas ao dia do acesso, então os alertas de prazo continuam fazendo sentido em qualquer data de apresentação.
+
+
+## Backup e restauração
+
+
+Na tela de Configurações existem três ações:
+
+
+- **Exportar backup**: baixa um arquivo JSON com todos os dados do sistema
+
+- **Importar backup**: restaura os dados a partir de um arquivo JSON
+
+- **Restaurar dados de demonstração**: recria a base de exemplo original
+
+
+## Limitações conhecidas
+
+
+- Persistência local no navegador, sem sincronização entre dispositivos
+
+- Back-end e banco MySQL não implementados nesta fase
+
+- Upload de documentos limitado a 1 MB por arquivo, por restrição do armazenamento local
+
+- Notificação de prazo apenas visual, por painel. Envio por e-mail e WhatsApp está previsto para a Fase 2
+
+- Perfil Cliente não implementado
+
+
+## Roadmap da Fase 2
+
+
+1. Modelar o banco de dados MySQL com as tabelas de clientes, procurações, documentos, casos, andamentos, protocolos, prazos, usuários e perfis
+
+2. Implementar a API de back-end e migrar a autenticação para o servidor
+
+3. Ligar as telas do sistema ao back-end, substituindo a persistência local
+
+4. Implantar lembretes de prazo por e-mail e WhatsApp
+
+5. Adequar o sistema à LGPD, com política de retenção, controle de acesso por registro e trilha de auditoria
+
+
+## LGPD e proteção de dados
+
+
+O sistema trata dados pessoais de clientes, incluindo CPF, CNPJ, endereço e informações sobre processos judiciais. Alguns desses dados são sensíveis por natureza processual, o que exige cuidado desde a concepção.
+
+
+Medidas já adotadas nesta fase:
+
+
+- Senhas armazenadas com hash SHA-256 e salt individual, nunca em texto puro
+
+- Acesso restrito a usuários autenticados, com sessão em sessionStorage
+
+- Separação de permissões entre Administrador e Advogado
+
+- Dados restritos ao navegador do usuário, sem tráfego para servidores externos
+
+
+Medidas previstas para a Fase 2:
+
+
+- Criptografia em trânsito e em repouso
+
+- Registro de auditoria de acesso e alteração
+
+- Política de retenção e descarte de documentos
+
+- Termo de confidencialidade e controle de acesso por caso
+
+
+## Equipe
+
+
+| Nome | Papel |
+
+| --- | --- |
+
+| Rafael Barbosa | Desenvolvimento e documentação |
+
+| Ildefonso Melo | Levantamento de requisitos, validação com o escritório e documentação |
+
+
+**Orientação:** Professor Daniel Abella
+
 
 ---
 
-O documento com as instruções usadas para gerar as telas está em [`docs/instrucoes.md`](docs/instrucoes.md).
+
+Projeto acadêmico desenvolvido para a disciplina Projeto Integrador I, Unifacisa, 2026.
