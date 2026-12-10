@@ -1,7 +1,7 @@
 # Trajano & Melo · Gestão Jurídica
 
 
-Sistema web de gestão interna para escritório ----- Projeto Integrador I do curso de Direito da Unifacisa.
+Sistema web de gestão interna para escritório ----- Projeto Integrador I do curso de Inteligência Artificial da Unifacisa.
 
 
 
@@ -137,7 +137,7 @@ As mesmas credenciais aparecem na tela de login, em um bloco de acesso de demons
 
 | --- | --- | --- |
 
-| 01 | **Login** | Autenticação por e-mail e senha, com hash SHA-256 e salt por usuário |
+| 01 | **Login** | Autenticação por e-mail e senha, com hash e salt por usuário (algoritmo de demonstração) |
 
 | 02 | **Painel** | Indicadores do escritório, prazos da semana em destaque e a etapa de cada caso |
 
@@ -254,9 +254,17 @@ A camada de back-end com API e MySQL está especificada como próxima etapa e **
 
     trajano-e-melo/
 
+    ├── index.html              # redireciona para o sistema
+
+    ├── video-apresentacao.mp4  # vídeo de apresentação com narração
+
     ├── prototipo/
 
-    │   └── index.html          # sistema completo, autocontido
+    │   ├── index.html          # sistema completo, autocontido
+
+    │   ├── painel.html, clientes.html, casos.html ...  # telas estáticas do protótipo da Entrega 1
+
+    │   └── assets/             # logo, favicon e estilos do protótipo da Entrega 1
 
     ├── docs/
 
@@ -348,7 +356,7 @@ Na tela de Configurações existem três ações:
 
 1. Modelar o banco de dados MySQL com as tabelas de clientes, procurações, documentos, casos, andamentos, protocolos, prazos, usuários e perfis
 
-2. Implementar a API de back-end e migrar a autenticação para o servidor
+2. Implementar a API de back-end e migrar a autenticação para o servidor, com hash de senha bcrypt
 
 3. Ligar as telas do sistema ao back-end, substituindo a persistência local
 
@@ -366,7 +374,7 @@ O sistema trata dados pessoais de clientes, incluindo CPF, CNPJ, endereço e inf
 Medidas já adotadas nesta fase:
 
 
-- Senhas armazenadas com hash SHA-256 e salt individual, nunca em texto puro
+- Senhas armazenadas com hash e salt individual, nunca em texto puro. O algoritmo desta fase (FNV-1a iterado) serve para demonstração e não substitui criptografia de produção, prevista para a Fase 2 com bcrypt no back-end
 
 - Acesso restrito a usuários autenticados, com sessão em sessionStorage
 
